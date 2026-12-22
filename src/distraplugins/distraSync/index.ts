@@ -6,7 +6,7 @@
 
 // Distra Sync (built in; its settings are in the Cloud tab, CloudSection.tsx): keeps PinDMs, BlockKeywords and Timezones the same here and in Distra for iOS,
 // through one JSON file in a private GitHub Gist or on your own server. The format and merge rules
-// are shared with iOS: https://github.com/OMetaVR/Distra/blob/main/docs/SYNC.md
+// are shared with iOS: https://github.com/Distra-client/Distra-iOS/blob/main/docs/SYNC.md
 
 import * as DataStore from "@api/DataStore";
 import { definePluginSettings, Settings } from "@api/Settings";

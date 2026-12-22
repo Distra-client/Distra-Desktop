@@ -1,4 +1,4 @@
-# Distra Desktop (OMetaVR/Distra-Desktop)
+# Distra Desktop (Distra-client/Distra-Desktop)
 
 Distra Desktop is a fork of [Equicord/Equicord](https://github.com/Equicord/Equicord), shown to users as **Distra**.
 Upstream `main` is merged in automatically; the fork's own changes sit on top. Everything listed here must survive an
@@ -20,7 +20,7 @@ string literals, template literals and JSX text, never identifiers, imports, sto
   `KEEP` rule instead of editing the upstream file.
 - Outside `src/`, edited directly: `README.md`, `browser/manifest*.json`, `browser/userscript.meta.js`,
   `scripts/runInstaller.mjs` and `misc/install.sh` (Distra Installer downloads).
-- The installer is [OMetaVR/Distra-Installer](https://github.com/OMetaVR/Distra-Installer), a fork of Equilotl.
+- The installer is [Distra-client/Distra-Installer](https://github.com/Distra-client/Distra-Installer), a fork of Equilotl.
 
 ## Customizations
 
@@ -37,7 +37,7 @@ string literals, template literals and JSX text, never identifiers, imports, sto
   (`{DB:<codes>}`) in the user's bio and shown to other Distra users with a "fake" tooltip. Badge codes in `badges.ts`
   are stored in bios, so never change or reuse one.
 - `src/distraplugins/iconPacks/` - Distra plugin: Distra for iOS's icon packs (Plumpy, Iconsax) on desktop. Downloads each
-  pack's redesign icons (rosiecord plus the additions in OMetaVR/Distra `iconpacks/`) into DataStore. A patch on every icon
+  pack's redesign icons (rosiecord plus the additions in Distra-client/Distra-iOS `iconpacks/`) into DataStore. A patch on every icon
   component (`size:"md"` destructure) swaps the artwork for a mask of the pack's icon; another hands it Discord's named icon
   registry. Pack ids and `additionsVersion` must match iOS's `src/lib/iconpackDownloads.ts`.
   Desktop-only art lives in `iconPacks/desktop/<pack>/` (SVGs plus aliases to pack icons or files, some mirrored) and is
@@ -48,7 +48,7 @@ string literals, template literals and JSX text, never identifiers, imports, sto
 - `src/distraplugins/statIdler.desktop/` - Distra plugin: idles Streaming badge progress by streaming the screen silently in
   the current voice channel (STREAM_START with a desktop source). Badge ids: Streaming 19, Game Time 20, Game Variety 21.
 - `src/distraplugins/distraSync/` - Distra Sync (built in, `required`): PinDMs, BlockKeywords and Timezones shared with
-  Distra for iOS through a Gist or a GET/PUT endpoint (format: OMetaVR/Distra `docs/SYNC.md`). Requests run in `native.ts`
+  Distra for iOS through a Gist or a GET/PUT endpoint (format: Distra-client/Distra-iOS `docs/SYNC.md`). Requests run in `native.ts`
   (Discord's CSP). Its settings render in the Cloud tab: one `<DistraSyncSection />` line (and its import) in
   `src/components/settings/tabs/sync/CloudTab.tsx`, before "Danger Zone".
 - `src/distraplugins/customFonts/` - Distra plugin: Distra for iOS's Font Loader on desktop (Google Fonts or .ttf/.otf links,
@@ -71,7 +71,7 @@ A fourth plugin directory, `src/distraplugins/`, alongside `plugins`, `equicordp
 ### Badges
 
 - `badges.json` (repo root) and `browser/*.png|gif`: fork badge data and images.
-- `src/plugins/_api/badges/index.tsx`: loads `https://raw.githubusercontent.com/OMetaVR/Distra-Desktop/main/badges.json`
+- `src/plugins/_api/badges/index.tsx`: loads `https://raw.githubusercontent.com/Distra-client/Distra-Desktop/main/badges.json`
   as `CustomBadges` and exposes `getCustomBadges`.
 - `src/api/Badges.ts`: adds `getCustomBadges` badges and gives every badge a stable `id`.
 
@@ -102,7 +102,7 @@ these behaviors inside it.
   `channel.isMuted()`.
 - `src/equicordplugins/ghosted/Boo.tsx`: no early return before its hooks (React error #310 whenever a DM's messages loaded late).
 - `src/equicordplugins/musicControls/spotify/PlayerComponent.tsx`: one-line fork tweak.
-- `misc/install.sh`, `scripts/runInstaller.mjs`: download the installer from `OMetaVR/Distra-Installer`.
+- `misc/install.sh`, `scripts/runInstaller.mjs`: download the installer from `Distra-client/Distra-Installer`.
 - `others/Equilotl`: installer submodule.
 - `pnpm-workspace.yaml`: `enableGlobalVirtualStore: false`.
 - `vitest.config.ts`: fork test config.

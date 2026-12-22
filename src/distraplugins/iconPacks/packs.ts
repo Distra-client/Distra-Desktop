@@ -51,7 +51,7 @@ export const PACKS: IconPackDefinition[] = [
     }
 ];
 
-const ADDITIONS_REPO = "OMetaVR/Distra";
+const ADDITIONS_REPO = "Distra-client/Distra-iOS";
 const ADDITIONS_REF = "main";
 const CONCURRENCY = 12;
 
