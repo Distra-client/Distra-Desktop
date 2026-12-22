@@ -15,7 +15,6 @@ import { chooseFile } from "@utils/web";
 import { showToast } from "@webpack/common";
 
 import { NativeRequestBody } from "../types";
-import { convertApngToGif } from "./apngToGif";
 import { getExtensionFromBytes, getExtensionFromMime, getMimeFromExtension, getUrlExtension } from "./getMediaUrl";
 import { isS3Configured, uploadToS3 } from "./s3";
 import { parseShareXConfig, resolveShareXTemplate } from "./sharex";
@@ -446,6 +445,14 @@ async function uploadToZipline(fileBlob: Blob, filename: string): Promise<string
 
     if (folderId) {
         headers["x-zipline-folder"] = folderId;
+    }
+
+    if (settings.store.ziplineStripExtension) {
+        headers["x-zipline-extensionless"] = "true";
+    }
+
+    if (settings.store.ziplineOriginalName) {
+        headers["x-zipline-original-name"] = "true";
     }
 
     const response = await uploadRequestWithTimeout(`${baseUrl}/api/upload`, {
@@ -1361,7 +1368,8 @@ async function normalizeUploadBlob(blob: Blob, sourceUrl?: string): Promise<{ bl
         || extGuessFromSource
         || "bin";
 
-    if (ext === "apng" && settings.store.apngToGif) {
+    if (!IS_EXTENSION && ext === "apng" && settings.store.apngToGif) {
+        const { convertApngToGif } = await import("./apngToGif");
         const gifBlob = await convertApngToGif(blob);
         if (gifBlob) {
             blob = gifBlob;

@@ -5,11 +5,11 @@
  */
 
 import { definePluginSettings, migratePluginSettings } from "@api/Settings";
-import { BaseText } from "@components/BaseText";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Flex } from "@components/Flex";
 import { InfoIcon } from "@components/Icons";
 import { Margins } from "@components/margins";
+import { Text } from "@components/Text";
 import { Devs, EquicordDevs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import { sendMessage } from "@utils/discord";
@@ -124,7 +124,7 @@ export default definePlugin({
                 },
                 {
                     match: /(?<=compact:\i\}\),)\i>0&&\(.{200,250}?\}\)\]\}\)/,
-                    replace: "$self.ForwardPicker()"
+                    replace: "$self.renderForwardPicker()"
                 },
                 {
                     match: /(?<=transitionToDestination:)(1===\i\.length)(?=,|\})/,
@@ -200,7 +200,7 @@ export default definePlugin({
 
     ForwardFooter: ErrorBoundary.wrap(ForwardFooter, { noop: true }),
 
-    ForwardPicker: ErrorBoundary.wrap(ForwardPicker, { noop: true }),
+    renderForwardPicker: ErrorBoundary.wrap(ForwardPicker, { noop: true }),
 
     useProps(props: { message?: Message; forwardOptions?: ForwardOptions; }) {
         // Message is undefined in certain forward contexts (e.g. forwarding an item from the shop)
@@ -263,7 +263,7 @@ export default definePlugin({
                     {message && message.embeds.length + message.attachments.length > 0 && (
                         <Flex className={Margins.top16}>
                             <Checkbox value={!hasOpts} onChange={() => setOpts(!hasOpts ? defaultOpts : {})} size={20}>
-                                <BaseText size="sm">Forward everything</BaseText>
+                                <Text size="sm">Forward everything</Text>
                             </Checkbox>
                             <Tooltip text="Message text will not be forwarded when this option is disabled">
                                 {props => <InfoIcon {...props} color="var(--text-muted)" width={20} height={20} />}

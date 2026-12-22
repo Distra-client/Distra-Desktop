@@ -2,10 +2,10 @@
 // @name            Distra
 // @description     A Discord client mod - Web version
 // @version         %version%
-// @author          Distra (https://github.com/OMetaVR)
-// @namespace       https://github.com/OMetaVR/Distra-Desktop
-// @supportURL      https://github.com/OMetaVR/Distra-Desktop/issues
-// @icon            https://raw.githubusercontent.com/Equicord/Equicord/refs/heads/main/browser/icon.png
+// @author          Distra (https://github.com/Distra-client)
+// @namespace       https://github.com/Distra-client/Distra-Desktop
+// @supportURL      https://github.com/Distra-client/Distra-Desktop/issues
+// @icon            https://raw.githubusercontent.com/Distra-client/Distra-Desktop/refs/heads/main/browser/icons/icon-256.png
 // @license         GPL-3.0
 // @match           *://*.discord.com/*
 // @grant           GM_xmlhttpRequest

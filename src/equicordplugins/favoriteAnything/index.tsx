@@ -5,6 +5,7 @@
  */
 
 import { definePluginSettings, migratePluginSettings } from "@api/Settings";
+import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs } from "@utils/constants";
 import { getIntlMessage } from "@utils/discord";
 import definePlugin, { OptionType } from "@utils/types";
@@ -44,8 +45,12 @@ export default definePlugin({
                 },
                 {
                     // Specify the index for individual items in embed.images
-                    match: /\.images\.map\((\i)=>(this.renderImage\(\{[^}]{50,100}\}\))\)/,
-                    replace: ".images.map(($1,index)=>$self.renderEmbedMosaicItem($2,index))"
+                    match: /(?<=\.map\(\(\i,(\i)\)=>\{)(?=let \i=.{0,25}return\{message:\i,item:\{uniqueId:)/,
+                    replace: "let vcIndex=$1;"
+                },
+                {
+                    match: /(?<=renderImageComponent:\i=>\(0,\i\.jsx\)\()\i\.Fragment,\{/,
+                    replace: "$self.EmbedMosaicContext.Provider,{value:vcIndex,"
                 }
             ]
         },
@@ -118,7 +123,7 @@ export default definePlugin({
     ],
     renderTabs(Tab: ComponentType<ExpressionPickerTabProps>, activeView: ExpressionPickerView) {
         return (
-            <>
+            <ErrorBoundary noop>
                 <Tab
                     id="gif-picker-tab"
                     key="gif-picker-tab"
@@ -139,26 +144,24 @@ export default definePlugin({
                 >
                     {getIntlMessage("QUICKSEARCH_FILES")}
                 </Tab>
-            </>
+            </ErrorBoundary>
         );
     },
     renderFilePicker(activeView: ExpressionPickerView, onSelectGIF: (item: { url: string; }) => void) {
-        return activeView === ExpressionPickerView.FILES ? <FilePicker onSelectItem={onSelectGIF} /> : null;
+        return activeView === ExpressionPickerView.FILES ? <ErrorBoundary noop><FilePicker onSelectItem={onSelectGIF} /></ErrorBoundary> : null;
     },
     renderAttachment(children: ReactNode, { item }: { item: AttachmentContextProviderProps["attachment"]; }) {
-        return <AttachmentContextProvider attachment={item}>{children}</AttachmentContextProvider>;
+        return <ErrorBoundary noop><AttachmentContextProvider attachment={item}>{children}</AttachmentContextProvider></ErrorBoundary>;
     },
     renderCV2File(children: ReactNode, key: React.Key, component: AttachmentContextProviderProps["component"]) {
-        return <AttachmentContextProvider component={component} key={key}>{children}</AttachmentContextProvider>;
+        return <ErrorBoundary noop key={key}><AttachmentContextProvider component={component}>{children}</AttachmentContextProvider></ErrorBoundary>;
     },
     renderEmbed(comp: EmbedComponent) {
         return <EmbedContext.Provider value={comp.props.embed}>{comp.__render()}</EmbedContext.Provider>;
     },
-    renderEmbedMosaicItem(children: ReactNode, index: number) {
-        return <EmbedMosaicContext.Provider value={index}>{children}</EmbedMosaicContext.Provider>;
-    },
-    renderAttachmentAccessory: () => <AttachmentAccessory />,
-    renderEmbedAccessory: () => <EmbedAccessory />,
+    EmbedMosaicContext,
+    renderAttachmentAccessory: () => <ErrorBoundary noop><AttachmentAccessory /></ErrorBoundary>,
+    renderEmbedAccessory: () => <ErrorBoundary noop><EmbedAccessory /></ErrorBoundary>,
     filterGifs: (item: FavoriteItem) => item.format !== FavoriteItemFormat.NONE,
     fixFavItem: async (item: FullFavoriteItem | string) => {
         if (typeof item === "string") {

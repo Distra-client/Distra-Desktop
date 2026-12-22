@@ -17,7 +17,7 @@
 */
 
 import * as DataStore from "@api/DataStore";
-import { popNotice, showNotice } from "@api/Notices";
+import { NoticeColors, showNotice } from "@api/Notices";
 import { showNotification } from "@api/Notifications";
 import { getUniqueUsername, openUserProfile } from "@utils/discord";
 import { ChannelType, RelationshipType } from "@vencord/discord-types/enums";
@@ -103,7 +103,10 @@ export async function syncAndRunChecks() {
 
 export function notify(text: string, icon?: string, onClick?: () => void) {
     if (settings.store.notices)
-        showNotice(text, "OK", () => popNotice());
+        showNotice({
+            message: text,
+            color: NoticeColors.WARNING
+        });
 
     showNotification({
         title: "Relationship Notifier",
@@ -131,7 +134,8 @@ export async function syncGuilds() {
             guilds.set(id, {
                 id,
                 name,
-                iconURL: icon && `https://cdn.discordapp.com/icons/${id}/${icon}.png`
+                iconURL: icon && `https://cdn.discordapp.com/icons/${id}/${icon}.png`,
+                roles: GuildMemberStore.getMember(id, me)?.roles?.slice()
             });
     }
     await DataStore.set(guildsKey(), guilds);
@@ -178,4 +182,13 @@ export async function syncFriends() {
     }
 
     await DataStore.set(friendsKey(), friends);
+}
+
+export function setGuildRoles(guildId: string, roles: string[]) {
+    const guild = getGuild(guildId);
+    if (!guild) return;
+
+    guild.roles = roles.slice();
+
+    DataStore.set(guildsKey(), guilds);
 }

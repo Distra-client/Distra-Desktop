@@ -7,7 +7,8 @@
 import "./styles.css";
 
 import { definePluginSettings } from "@api/Settings";
-import { EquicordDevs } from "@utils/constants";
+import ErrorBoundary from "@components/ErrorBoundary";
+import { Devs } from "@utils/constants";
 import { classNameFactory } from "@utils/css";
 import definePlugin, { OptionType, PluginNative } from "@utils/types";
 import { ColorUtils, React, showToast } from "@webpack/common";
@@ -243,7 +244,7 @@ export default definePlugin({
     name: "BetterAudioPlayer",
     description: "Adds a spectrograph and oscilloscope visualizer to audio attachment players.",
     tags: ["Appearance", "Media", "Voice"],
-    authors: [EquicordDevs.creations],
+    authors: [Devs.creations],
     settings,
 
     patches: [
@@ -251,7 +252,7 @@ export default definePlugin({
             find: "}renderPlayIcon(){",
             replacement: [
                 {
-                    match: /this\.renderAudio\(\):this\.renderVideo\(\)/,
+                    match: /this\.renderAudio\(\):this\.renderVideo\(\i\)/,
                     replace: "$&,$self.renderVisualizer(this)",
                 },
             ],
@@ -260,6 +261,6 @@ export default definePlugin({
 
     renderVisualizer(player: PlayerInstance) {
         if (player.props.type !== "AUDIO") return null;
-        return <Visualizer mediaRef={player.mediaRef} playing={player.state.playing} />;
+        return <ErrorBoundary noop><Visualizer mediaRef={player.mediaRef} playing={player.state.playing} /></ErrorBoundary>;
     },
 });

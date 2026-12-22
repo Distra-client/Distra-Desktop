@@ -1,10 +1,10 @@
-# [<img src="./browser/icon.png" width="40" align="left" alt="Distra">](https://github.com/OMetaVR/Distra-Desktop) Distra Desktop
+# [<img src="./browser/icon.png" width="40" align="left" alt="Distra">](https://github.com/Distra-client/Distra-Desktop) Distra Desktop
 
-[![Tests](https://github.com/OMetaVR/Distra-Desktop/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/OMetaVR/Distra-Desktop/actions/workflows/test.yml)
+[![Tests](https://github.com/Distra-client/Distra-Desktop/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Distra-client/Distra-Desktop/actions/workflows/test.yml)
 
 Distra is a Discord desktop client mod. It's built on [Equicord](https://github.com/Equicord/Equicord), which is a fork of
 [Vencord](https://github.com/Vendicated/Vencord), and keeps in sync with Equicord automatically while adding its own plugins.
-The iOS client lives at [OMetaVR/Distra](https://github.com/OMetaVR/Distra).
+The iOS client lives at [Distra-client/Distra-iOS](https://github.com/Distra-client/Distra-iOS).
 
 This is a personal project and not affiliated with Equicord or Vencord. Please don't take Distra issues to their Discord
 servers or issue trackers.
@@ -19,22 +19,22 @@ long as you add me to the authors and give credit.
 
 ## Installing / Uninstalling
 
-Use the [Distra Installer](https://github.com/OMetaVR/Distra-Installer). Builds are unsigned, so Windows SmartScreen and
+Use the [Distra Installer](https://github.com/Distra-client/Distra-Installer). Builds are unsigned, so Windows SmartScreen and
 macOS Gatekeeper will ask you to allow them the first time.
 
 Windows
 
 | | X64 |
 | --- | --- |
-| GUI | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstaller.exe) |
-| CLI | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstallerCli.exe) |
+| GUI | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstaller.exe) |
+| CLI | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstallerCli.exe) |
 
 MacOS
 
 | | X64 | ARM64 |
 | --- | --- | --- |
-| GUI | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstaller-x64.dmg) | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstaller-arm64.dmg) |
-| CLI | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstallerCli-darwin-amd64) | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstallerCli-darwin-arm64) |
+| GUI | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstaller-x64.dmg) | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstaller-arm64.dmg) |
+| CLI | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstallerCli-darwin-amd64) | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstallerCli-darwin-arm64) |
 
 The CLI builds are plain binaries, so run `chmod +x <file>` after downloading.
 
@@ -42,13 +42,13 @@ Linux
 
 | | X64 | ARM64 |
 | --- | --- | --- |
-| Combined GUI | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstaller) | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstaller-arm64) |
-| X11 GUI | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstaller-x11) | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstaller-x11-arm64) |
-| Wayland GUI | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstaller-wayland) | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstaller-wayland-arm64) |
-| CLI | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstallerCli-linux) | [Download](https://github.com/OMetaVR/Distra-Installer/releases/latest/download/DistraInstallerCli-linux-arm64) |
+| Combined GUI | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstaller) | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstaller-arm64) |
+| X11 GUI | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstaller-x11) | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstaller-x11-arm64) |
+| Wayland GUI | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstaller-wayland) | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstaller-wayland-arm64) |
+| CLI | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstallerCli-linux) | [Download](https://github.com/Distra-client/Distra-Installer/releases/latest/download/DistraInstallerCli-linux-arm64) |
 
 ```shell
-sh -c "$(curl -sS https://raw.githubusercontent.com/OMetaVR/Distra-Installer/main/install.sh)"
+sh -c "$(curl -sS https://raw.githubusercontent.com/Distra-client/Distra-Installer/main/install.sh)"
 ```
 
 ## Installing a Distra dev build
@@ -70,7 +70,7 @@ npm i -g pnpm
 Clone Distra:
 
 ```shell
-git clone https://github.com/OMetaVR/Distra-Desktop
+git clone https://github.com/Distra-client/Distra-Desktop
 cd Distra-Desktop
 ```
 
