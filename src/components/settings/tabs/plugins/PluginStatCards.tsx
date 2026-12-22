@@ -78,20 +78,20 @@ export function DistraPluginsCard({ totalDistraPlugins, enabledDistraPlugins }) 
             <div className="vc-plugin-stats vc-stockplugins-stats-card">
                 <div className="vc-plugin-stats-card-container ">
                     <div className="vc-plugin-stats-card-section">
-                        <BaseText size="md" weight="semibold">Total Distra Plugins</BaseText>
+                        <Text size="md" weight="semibold">Total Distra Plugins</Text>
                         <Tooltip
                             text={
                                 <img
-                                    src="https://discord.com/assets/ab6835d2922224154ddf.svg"
+                                    src="/assets/ab6835d2922224154ddf.svg"
                                     style={{ width: "40px", height: "40px" }}
                                 />
                             }
                         >
                             {tooltipProps => (
                                 <span style={{ display: "inline", position: "relative" }}>
-                                    <BaseText size="xl" weight="bold" {...tooltipProps}>
+                                    <Text size="xl" weight="bold" {...tooltipProps}>
                                         {totalDistraPlugins}
-                                    </BaseText>
+                                    </Text>
                                 </span>
                             )}
                         </Tooltip>
@@ -104,13 +104,13 @@ export function DistraPluginsCard({ totalDistraPlugins, enabledDistraPlugins }) 
             <div className="vc-plugin-stats vc-stockplugins-stats-card">
                 <div className="vc-plugin-stats-card-container">
                     <div className="vc-plugin-stats-card-section">
-                        <BaseText size="md" weight="semibold">Enabled Distra Plugins</BaseText>
-                        <BaseText size="xl" weight="bold">{enabledDistraPlugins}</BaseText>
+                        <Text size="md" weight="semibold">Enabled Distra Plugins</Text>
+                        <Text size="xl" weight="bold">{enabledDistraPlugins}</Text>
                     </div>
                     <div className="vc-plugin-stats-card-divider"></div>
                     <div className="vc-plugin-stats-card-section">
-                        <BaseText size="md" weight="semibold">Total Distra Plugins</BaseText>
-                        <BaseText size="xl" weight="bold">{totalDistraPlugins}</BaseText>
+                        <Text size="md" weight="semibold">Total Distra Plugins</Text>
+                        <Text size="xl" weight="bold">{totalDistraPlugins}</Text>
                     </div>
                 </div>
             </div>
