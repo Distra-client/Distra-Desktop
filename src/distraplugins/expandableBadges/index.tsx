@@ -83,18 +83,18 @@ export default definePlugin({
 
     patches: [
         {
-            find: '"UserProfileBadgeListRows"',
+            find: "showPendingBadgeEdits:",
             group: true,
             replacement: [
                 {
                     // Expanded state, declared before the component's early return so hook order never changes.
-                    match: /(?<=\(\{location:"UserProfileBadgeListRows"\}\))/,
-                    replace: ",vcBadgeState=$self.useExpandedState()"
+                    match: /(function \i\(\i\)\{let \i,\{displayProfile:\i,themeType:\i,pendingLegacyUsernameDisabled:\i,pendingBadges:\i,showPendingBadgeEdits:\i=!1,[^}]+\}=\i)/,
+                    replace: "$1,vcBadgeState=$self.useExpandedState()"
                 },
                 {
                     // Replace Discord's fixed six badge cutoff and its "+N" pill with our layout.
-                    match: /let (\i)=(\i&&!\i),(\i)=\1\?Math\.max\((\i)\.length-\i\.\i,0\):0;return (\i)=\1\?\[\4\.slice\(0,\i\.\i\)\]/,
-                    replace: "let $1=$2,$3=0,vcLayout=$self.getLayout($1,$4,vcBadgeState);return $5=$1?vcLayout.rows"
+                    match: /let (\i)=(\i)\?0:Math\.max\((\i)\.length-6,0\);return (\i)=\2\?(\i===\i\.\i\.MODAL_V2\?\[\3\]:\(0,\i\.chunk\)\(\3,\i\[\i\]\)):\[\3\.slice\(0,6\)\]/,
+                    replace: "let $1=0,vcLayout=$self.getLayout(!$2,$3,vcBadgeState);return $4=$2?$5:vcLayout.rows"
                 },
                 {
                     match: /(?<=overflowCount:\i,displayProfile:\i,)(?=onClose:)/,
@@ -102,7 +102,7 @@ export default definePlugin({
                 },
                 {
                     // Render the toggle where Discord renders its "+N" pill.
-                    match: /(?=\i>0&&\(\i\?.{0,250}?openBadgeDirectoryModal\)\(\{targetUserId:)/,
+                    match: /(?=\i>0&&\(\i\?.{0,350}?openBadgeDirectoryModal\)\(\{targetUserId:)/,
                     replace: "$self.renderToggle(arguments[0].vcToggle),"
                 }
             ]
