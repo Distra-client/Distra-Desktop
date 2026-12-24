@@ -1,6 +1,10 @@
 {
     "297075664530440192": [
         {
+            "tooltip": "Distra Developer",
+            "badge": "https://raw.githubusercontent.com/Distra-client/Distra-Desktop/main/browser/distra2.png"
+        },
+        {
             "tooltip": "You installed this?",
             "badge": "https://raw.githubusercontent.com/Distra-client/Distra-Desktop/main/browser/badge.png"
         }
