@@ -122,8 +122,8 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
         {
             condition: isDistraPlugin,
             src: getTheme() === Theme.Light
-                ? "https://raw.githubusercontent.com/Distra-client/Distra-Desktop/refs/heads/main/browser/distra1.png"
-                : "https://raw.githubusercontent.com/Distra-client/Distra-Desktop/refs/heads/main/browser/distra2.png",
+                ? "https://raw.githubusercontent.com/Distra-client/Distra-Desktop/refs/heads/main/browser/distra1.png?v=2"
+                : "https://raw.githubusercontent.com/Distra-client/Distra-Desktop/refs/heads/main/browser/distra2.png?v=2",
             alt: "Distra",
             title: "Distra Plugin",
             style: { width: 28, height: 28 }

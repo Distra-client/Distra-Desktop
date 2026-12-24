@@ -142,8 +142,14 @@ function NewPluginsModal({ modalProps, newPlugins, newSettings }: ModalComponent
             actions={[
                 {
                     text: "Don't show this again",
-                    onClick: () => {
-                        Settings.plugins.NewPluginsManager.enabled = !settings?.plugins?.NewPluginsManager?.enabled;
+                    onClick: async () => {
+                        Settings.plugins.NewPluginsManager.enabled = false;
+                        await writeKnownSettings();
+                        if (changes.hasChanges) {
+                            location.reload();
+                        } else {
+                            modalProps.onClose();
+                        }
                     },
                     variant: "secondary"
                 },

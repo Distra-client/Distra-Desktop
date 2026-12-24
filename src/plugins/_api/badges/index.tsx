@@ -32,7 +32,7 @@ import Plugins, { PluginMeta } from "~plugins";
 import { BadgeDirectoryDetail } from "./BadgeDirectoryDetail";
 import { EquicordDonorModal, EquicordTranslatorModal, VencordDonorModal } from "./modals";
 
-const DISTRA_CONTRIBUTOR_BADGE = "https://raw.githubusercontent.com/Distra-client/Distra-Desktop/refs/heads/main/browser/distra2.png";
+const DISTRA_CONTRIBUTOR_BADGE = "https://raw.githubusercontent.com/Distra-client/Distra-Desktop/refs/heads/main/browser/distra2.png?v=2";
 
 const ContributorBadge: ProfileBadge = {
     id: "vencord_contributor_badge",
