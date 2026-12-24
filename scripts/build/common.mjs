@@ -147,6 +147,9 @@ export const makeAllPackagesExternalPlugin = {
     }
 };
 
+// Upstream plugins replaced by Distra equivalents (kept in tree so upstream merges stay conflict-free).
+export const FORK_EXCLUDED_PLUGINS = new Set(["fontLoader", "favoriteAnything"]);
+
 /**
  * @type {(kind: "web" | "discordDesktop" | "vesktop" | "equibop") => import("esbuild").Plugin}
  */
@@ -180,6 +183,7 @@ export const globPlugins = kind => ({
                     if (fileName.startsWith("_") || fileName.startsWith(".")) continue;
                     if (fileName === "index.ts") continue;
                     if (/\.(zip|rar|7z|tar|gz|bz2)/.test(fileName)) continue;
+                    if (dir === "equicordplugins" && FORK_EXCLUDED_PLUGINS.has(fileName.replace(/\.tsx?$/, ""))) continue;
 
                     const target = getPluginTarget(fileName);
 

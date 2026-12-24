@@ -43,10 +43,12 @@ import { getEntryPoint, isPluginFile, parseDevs, parseEquicordDevs, parseFile, P
 
     const plugins = [] as PluginData[];
 
+    const FORK_EXCLUDED_PLUGINS = new Set(["fontLoader", "favoriteAnything"]);
+
     await Promise.all(
         dirs.flatMap(dir =>
             readdirSync(dir, { withFileTypes: true })
-                .filter(isPluginFile)
+                .filter(dirent => isPluginFile(dirent) && !(dir === "src/equicordplugins" && FORK_EXCLUDED_PLUGINS.has(dirent.name.replace(/\.tsx?$/, ""))))
                 .map(async dirent => {
                     const [data] = await parseFile(await getEntryPoint(dir, dirent));
                     plugins.sort().push(data);

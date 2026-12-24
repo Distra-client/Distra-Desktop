@@ -23,6 +23,7 @@ import { StarButton } from "./components/StarButton";
 import { Media, MediaType } from "./types";
 import { exportData, importData } from "./utils/importExport";
 import { addMedia, getMediaData, isFavorited, loadAllMediaData, mediaDataCache, removeMedia, saveMediaData } from "./utils/mediaManager";
+import { importFromFavoriteAnything, migrateFavoriteAnythingOnce } from "./utils/migrateFavoriteAnything";
 
 const logger = new Logger("FavoriteMedia");
 const HoverButtonClasses = findCssClassesLazy("hoverButton", "hoverButtonGroup");
@@ -316,6 +317,11 @@ export const settings = definePluginSettings({
         description: "Import favorites from JSON file",
         component: () => <Button onClick={importData}>Import Favorites</Button>
     },
+    importFromFavoriteAnything: {
+        type: OptionType.COMPONENT,
+        description: "Import non-GIF images, videos, audio, and files saved by FavoriteAnything",
+        component: () => <Button onClick={() => void importFromFavoriteAnything(true)}>Import from FavoriteAnything</Button>
+    },
     clearCache: {
         type: OptionType.COMPONENT,
         description: "Clear all cached media previews",
@@ -482,6 +488,7 @@ export default definePlugin({
     async start() {
         logger.info("FavoriteMedia plugin started");
         await loadAllMediaData();
+        void migrateFavoriteAnythingOnce();
 
         const buttonConfig: { type: MediaType; name: string; icon: typeof ImageIcon; }[] = [
             { type: "image", name: "FavImages", icon: ImageIcon },

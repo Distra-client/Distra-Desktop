@@ -199,27 +199,34 @@ async function autoMatch(group: FontGroup, files: ArrayBuffer[], font: Installed
 
 let registered: FontFace[] = [];
 let style: HTMLStyleElement | null = null;
+let generation = 0;
 
 export function clearFonts() {
+    generation++;
     registered.forEach(face => document.fonts.delete(face));
     registered = [];
     style?.remove();
+    document.getElementById("vc-custom-fonts")?.remove();
     style = null;
 }
 
 export async function applyFonts(settings: FontSettings) {
     clearFonts();
+    const gen = generation;
     const rules: string[] = [];
+    const nextFaces: FontFace[] = [];
     const message = "[id^=\"message-content-\"]".repeat(2);
 
     for (const group of ["text", "code"] as const) {
         const font = groupFont(settings, group);
         if (!font) continue;
         const files = await DataStore.get<ArrayBuffer[]>(filesKey(font.id));
+        if (gen !== generation) return;
         if (!files) continue;
 
         const adjust = settings.adjust[group];
         const matched = adjust.match ? await autoMatch(group, files, font) : { scale: 1, line: 1 };
+        if (gen !== generation) return;
         const families = [PREVIEW_FAMILY[group]];
         if (settings.scope !== "messages") families.push(...DISCORD_FAMILIES[group], ...(group === "text" && settings.headings ? HEADING_FAMILIES : []));
 
@@ -229,7 +236,7 @@ export async function applyFonts(settings: FontSettings) {
                 style: italic ? "italic" : "normal",
                 sizeAdjust: `${matched.scale * adjust.size}%`
             };
-            registered.push(new FontFace(family, files[closest(font.faces, weight + adjust.weight, italic)], descriptors));
+            nextFaces.push(new FontFace(family, files[closest(font.faces, weight + adjust.weight, italic)], descriptors));
         }
 
         const selector = group === "text" ? message : `${message} code`;
@@ -238,7 +245,10 @@ export async function applyFonts(settings: FontSettings) {
         if (group === "text" && spacing !== 1) rules.push(`${message} { line-height: calc(1.375rem * ${spacing}); }`);
     }
 
-    await Promise.all(registered.map(face => face.load()));
+    await Promise.all(nextFaces.map(face => face.load()));
+    if (gen !== generation) return;
+
+    registered = nextFaces;
     registered.forEach(face => document.fonts.add(face));
     if (rules.length) {
         style = createAndAppendStyle("vc-custom-fonts", document.head);

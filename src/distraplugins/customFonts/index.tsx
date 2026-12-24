@@ -43,13 +43,18 @@ const settings = definePluginSettings({
     page: { type: OptionType.COMPONENT, component: FontsPage }
 });
 
+const applyIfEnabled = () => {
+    if (!isPluginEnabled("CustomFonts")) return;
+    applyFonts(settings.store).catch(e => logger.error("Couldn't apply fonts", e));
+};
+
 const apply = () => applyFonts(settings.store).catch(e => logger.error("Couldn't apply fonts", e));
 
 function AdjustPanel({ group, font }: { group: FontGroup; font: InstalledFont; }) {
     const adjust = settings.use(["adjust"]).adjust[group];
     const set = (change: Partial<FontAdjust>) => {
         settings.store.adjust[group] = { ...adjust, ...change };
-        apply();
+        applyIfEnabled();
     };
 
     return (
@@ -90,7 +95,7 @@ function FontsPage() {
 
     function choose(group: FontGroup, id: string) {
         settings.store[group] = id;
-        apply();
+        applyIfEnabled();
     }
 
     async function install(what: string, installer: () => Promise<InstalledFont>) {
@@ -112,7 +117,7 @@ function FontsPage() {
         if (settings.store.text === font.id) settings.store.text = "";
         if (settings.store.code === font.id) settings.store.code = "";
         await removeFontFiles(font.id);
-        apply();
+        applyIfEnabled();
     }
 
     const familyRow = (family: string) => {
@@ -132,10 +137,6 @@ function FontsPage() {
 
     return (
         <section className={cl("page")}>
-            {isPluginEnabled("FontLoader") && (
-                <Notice variant="warning">FontLoader is also on and overrides these fonts. Turn it off to use CustomFonts.</Notice>
-            )}
-
             <div className={cl("pickers")}>
                 <div>
                     <BaseText size="sm" weight="medium">Text font</BaseText>
@@ -168,7 +169,7 @@ function FontsPage() {
                 title="Headings too"
                 description="Also replace the bold heading font Discord uses for big titles."
                 value={state.headings}
-                onChange={headings => { settings.store.headings = headings; apply(); }}
+                onChange={headings => { settings.store.headings = headings; applyIfEnabled(); }}
             />
             <div>
                 <BaseText size="sm" weight="medium">Apply to</BaseText>
@@ -178,7 +179,7 @@ function FontsPage() {
                         { label: "Messages only", value: "messages" }
                     ]}
                     isSelected={v => v === state.scope}
-                    select={v => { settings.store.scope = v; apply(); }}
+                    select={v => { settings.store.scope = v; applyIfEnabled(); }}
                     serialize={String}
                 />
             </div>

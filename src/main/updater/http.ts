@@ -89,7 +89,15 @@ async function fetchUpdate() {
     if (releaseHash === gitHash)
         return false;
 
-    const comparison = await githubGet(`/compare/${gitHash}...${releaseHash}`);
+    let comparison: { status?: string; };
+    try {
+        comparison = await githubGet(`/compare/${gitHash}...${releaseHash}`);
+    } catch (err) {
+        // Local/unpushed test builds aren't on GitHub, so /compare returns 404.
+        if (err instanceof Error && err.message.includes(": 404"))
+            return false;
+        throw err;
+    }
     if (comparison.status !== "ahead") return false;
 
     const asset = releaseData.assets.find((a: any) => a.name === ASAR_FILE);
