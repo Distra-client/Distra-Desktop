@@ -22,6 +22,7 @@ import * as DataStore from "@api/DataStore";
 import ErrorBoundary from "@components/ErrorBoundary";
 import { Devs, EquicordDevs } from "@utils/constants";
 import definePlugin from "@utils/types";
+import { React } from "@webpack/common";
 
 import { settings, toggleHoverControls } from "./settings";
 import { SpotifyLyrics } from "./spotify/lyrics/components/lyrics";
@@ -30,6 +31,37 @@ import { TidalLyrics } from "./tidal/lyrics/components/lyrics";
 import { stopTidalLrcStore } from "./tidal/lyrics/providers/store";
 import { TidalPlayer } from "./tidal/TidalPlayer";
 import { stopTidalStore } from "./tidal/TidalStore";
+
+const panelAddons = new Map<string, React.ComponentType>();
+const panelAddonListeners = new Set<() => void>();
+
+export function registerMusicControlsPanelAddon(id: string, Component: React.ComponentType) {
+    panelAddons.set(id, Component);
+    for (const fn of panelAddonListeners) fn();
+}
+
+export function unregisterMusicControlsPanelAddon(id: string) {
+    panelAddons.delete(id);
+    for (const fn of panelAddonListeners) fn();
+}
+
+function PanelAddons() {
+    const [, forceUpdate] = React.useReducer(x => x + 1, 0);
+    React.useEffect(() => {
+        panelAddonListeners.add(forceUpdate);
+        return () => { panelAddonListeners.delete(forceUpdate); };
+    }, []);
+    if (panelAddons.size === 0) return null;
+    return (
+        <>
+            {Array.from(panelAddons.entries()).map(([id, Comp]) => (
+                <ErrorBoundary noop key={id}>
+                    <Comp />
+                </ErrorBoundary>
+            ))}
+        </>
+    );
+}
 
 export default definePlugin({
     name: "MusicControls",
@@ -100,6 +132,7 @@ export default definePlugin({
                         </div>
                     )}
                 >
+                    <PanelAddons />
                     {showTidalLyrics && lyricsPosition === "above" && <TidalLyrics />}
                     {showTidalControls && <TidalPlayer />}
                     {showTidalLyrics && lyricsPosition === "below" && <TidalLyrics />}

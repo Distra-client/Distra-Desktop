@@ -1,0 +1,700 @@
+/* YouTube Music — Discord-native search bar, songlist popup, custom volume control & RPC buttons */
+
+/* ===== Profile Card Listen Along Buttons ===== */
+
+.distra-ytm-spotify-footer,
+.distra-ytm-activity-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+}
+
+.distra-ytm-card-btn {
+    appearance: none;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm, 8px);
+    background-color: var(--button-secondary-background, var(--background-mod-subtle));
+    color: var(--interactive-icon-default, var(--text-default));
+    font-family: var(--font-primary);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 16px;
+    height: 32px;
+    padding: 0 12px;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+.distra-ytm-card-btn:hover {
+    background-color: var(--button-secondary-background-hover, var(--background-mod-strong));
+    color: var(--text-strong);
+}
+
+.distra-ytm-card-btn:active {
+    background-color: var(--button-secondary-background-active, var(--background-mod-strong));
+}
+
+.distra-ytm-card-btn.distra-ytm-card-btn-modal {
+    width: auto;
+    height: 32px;
+    padding: 0 14px;
+    border: none;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--button-secondary-text, var(--text-strong));
+    background-color: var(--button-secondary-background, var(--background-mod-strong));
+    white-space: nowrap;
+}
+
+.distra-ytm-card-btn.distra-ytm-card-btn-modal:hover {
+    background-color: var(--button-secondary-background-hover, var(--background-modifier-hover));
+}
+
+.distra-ytm-card-btn.distra-ytm-card-btn-active {
+    background-color: color-mix(in srgb, var(--status-positive, #23a55a) 18%, var(--button-secondary-background, var(--background-mod-subtle)));
+    border-color: color-mix(in srgb, var(--status-positive, #23a55a) 42%, transparent);
+    color: var(--text-strong);
+}
+
+.distra-ytm-card-btn.distra-ytm-card-btn-active:hover {
+    background-color: color-mix(in srgb, var(--status-danger, #da373c) 22%, var(--button-secondary-background, var(--background-mod-subtle)));
+    border-color: color-mix(in srgb, var(--status-danger, #da373c) 45%, transparent);
+}
+
+.distra-ytm-card-btn.distra-ytm-card-btn-loading {
+    opacity: 0.85;
+}
+
+.distra-ytm-card-btn-icon {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.distra-ytm-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--status-positive, #23a55a);
+    flex-shrink: 0;
+}
+
+.distra-ytm-card-btn-active:hover .distra-ytm-dot {
+    background-color: var(--status-danger, #da373c);
+}
+
+.distra-ytm-dot-pulse {
+    animation: distra-ytm-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes distra-ytm-pulse {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
+}
+
+/* ===== Docked Mini Titlebar (Always Visible Search / Listen Along Strip) ===== */
+
+#distra-ytm-dock {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background-base-lower, transparent);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.distra-ytm-bar {
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+}
+
+.distra-ytm-search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 6px;
+    background-color: var(--background-mod-subtle, rgba(255, 255, 255, 0.04));
+    border: 1px solid transparent;
+    transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.distra-ytm-search-wrap:focus-within {
+    border-color: var(--border-normal, rgba(255, 255, 255, 0.14));
+    background-color: var(--background-mod-normal, rgba(255, 255, 255, 0.06));
+}
+
+.distra-ytm-search-icon {
+    color: var(--text-muted);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+}
+
+.distra-ytm-search-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text-default);
+    font-family: var(--font-primary);
+    font-size: 12px;
+    line-height: 16px;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+}
+
+.distra-ytm-search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.distra-ytm-clear-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 0;
+    width: 16px;
+    height: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    border-radius: 4px;
+}
+
+.distra-ytm-clear-btn:hover {
+    color: var(--text-strong);
+}
+
+.distra-ytm-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.distra-ytm-host-meta {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    flex: 1;
+}
+
+.distra-ytm-host-avatar {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.distra-ytm-host-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.distra-ytm-host-label strong {
+    color: var(--text-default);
+    font-weight: 600;
+}
+
+.distra-ytm-status-tag {
+    font-size: 11px;
+    color: var(--text-muted);
+    flex-shrink: 0;
+}
+
+.distra-ytm-status-tag.distra-ytm-status-error {
+    color: var(--text-danger, #f23f42);
+}
+
+.distra-ytm-icon-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--interactive-icon-default);
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.12s ease, color 0.12s ease;
+    flex-shrink: 0;
+}
+
+.distra-ytm-icon-btn:hover {
+    color: var(--interactive-icon-hover);
+    background-color: var(--background-mod-strong);
+}
+
+.distra-ytm-icon-btn.distra-ytm-icon-btn-active {
+    color: var(--text-strong);
+    background-color: var(--background-mod-subtle);
+}
+
+.distra-ytm-icon-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.distra-ytm-icon-btn.distra-ytm-stop-btn:hover {
+    color: var(--text-danger, #f23f42);
+}
+
+.distra-ytm-queue-badge {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    min-width: 12px;
+    height: 12px;
+    padding: 0 3px;
+    border-radius: 6px;
+    background-color: var(--brand-500, #5865f2);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 12px;
+    text-align: center;
+    pointer-events: none;
+}
+
+/* ===== Sleek Custom Discord-Native Volume Control ===== */
+
+.distra-ytm-vol-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding-right: 2px;
+}
+
+.distra-ytm-vol-slider {
+    position: relative;
+    width: 48px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+}
+
+.distra-ytm-vol-track {
+    position: relative;
+    width: 100%;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--background-mod-strong, rgba(255, 255, 255, 0.14));
+    overflow: hidden;
+}
+
+.distra-ytm-vol-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-radius: 2px;
+    background-color: var(--interactive-icon-default, rgba(255, 255, 255, 0.72));
+    transition: background-color 0.12s ease;
+}
+
+.distra-ytm-vol-slider:hover .distra-ytm-vol-fill,
+.distra-ytm-vol-slider.distra-ytm-vol-dragging .distra-ytm-vol-fill {
+    background-color: var(--interactive-icon-active, var(--text-strong));
+}
+
+.distra-ytm-vol-thumb {
+    position: absolute;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--text-strong, #fff);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.12s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.distra-ytm-vol-slider:hover .distra-ytm-vol-thumb,
+.distra-ytm-vol-slider.distra-ytm-vol-dragging .distra-ytm-vol-thumb {
+    opacity: 1;
+}
+
+/* ===== YouTube Music Style Search / Playlist / Queue Panel ===== */
+
+.distra-ytm-panel {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border-subtle);
+    background-color: var(--background-base-lower, transparent);
+}
+
+.distra-ytm-panel-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px;
+    gap: 4px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.distra-ytm-tab-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.distra-ytm-tab {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-primary);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 7px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.12s ease, color 0.12s ease;
+    white-space: nowrap;
+}
+
+.distra-ytm-tab:hover {
+    color: var(--text-default);
+    background-color: var(--background-mod-subtle);
+}
+
+.distra-ytm-tab.distra-ytm-tab-active {
+    color: var(--text-strong);
+    background-color: var(--background-mod-strong);
+}
+
+.distra-ytm-panel-body {
+    max-height: 224px;
+    min-height: 84px;
+    overflow-y: auto;
+    padding: 4px 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.distra-ytm-panel-body::-webkit-scrollbar {
+    width: 4px;
+}
+
+.distra-ytm-panel-body::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thin-thumb, rgba(255, 255, 255, 0.18));
+    border-radius: 2px;
+}
+
+.distra-ytm-panel-empty {
+    padding: 20px 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.distra-ytm-playlist-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 4px 6px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 2px;
+}
+
+.distra-ytm-playlist-bar-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-strong);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+}
+
+.distra-ytm-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: background-color 0.1s ease;
+    min-height: 40px;
+    box-sizing: border-box;
+}
+
+.distra-ytm-row:hover {
+    background-color: var(--background-mod-subtle, rgba(255, 255, 255, 0.05));
+}
+
+.distra-ytm-row.distra-ytm-row-playing {
+    background-color: var(--background-mod-subtle, rgba(255, 255, 255, 0.06));
+}
+
+.distra-ytm-thumb-wrap {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: var(--background-mod-strong);
+    cursor: pointer;
+}
+
+.distra-ytm-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.distra-ytm-thumb-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+}
+
+.distra-ytm-row-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    gap: 1px;
+    cursor: pointer;
+}
+
+.distra-ytm-row-title {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 15px;
+    color: var(--text-strong);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.distra-ytm-row-sub {
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.distra-ytm-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+.distra-ytm-row-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--interactive-icon-default);
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: opacity 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+
+.distra-ytm-row:hover .distra-ytm-row-btn {
+    opacity: 1;
+}
+
+.distra-ytm-row-btn:hover {
+    color: var(--text-strong);
+    background-color: var(--background-mod-strong);
+}
+
+.distra-ytm-row-btn.distra-ytm-row-btn-play:hover {
+    color: var(--status-positive, #23a55a);
+}
+
+.distra-ytm-row-btn.distra-ytm-star-active,
+.distra-ytm-icon-btn.distra-ytm-star-active {
+    color: var(--status-warning, #f0b232);
+    opacity: 1;
+}
+
+.distra-ytm-row-btn.distra-ytm-star-btn:hover,
+.distra-ytm-icon-btn.distra-ytm-star-btn:hover {
+    color: var(--status-warning, #f0b232);
+}
+
+.distra-ytm-section-actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.distra-ytm-section-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    padding: 4px 6px 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.distra-ytm-text-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-primary);
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+
+.distra-ytm-text-btn:hover {
+    color: var(--text-strong);
+    background-color: var(--background-mod-subtle);
+}
+
+.distra-ytm-error-box {
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--text-danger, #f23f42);
+    padding: 0 8px 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== Standalone Fallback Player (when MusicControls is disabled) ===== */
+
+#distra-ytm-fallback-player {
+    padding: 8px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.distra-ytm-info-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.distra-ytm-cover {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    object-fit: cover;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.distra-ytm-titles {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+    gap: 2px;
+}
+
+.distra-ytm-song-title {
+    color: var(--text-strong);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.distra-ytm-song-title[role="link"]:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.distra-ytm-artist {
+    color: var(--text-muted);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.distra-ytm-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.distra-ytm-progress-track {
+    width: 100%;
+    height: 3px;
+    border-radius: 2px;
+    background-color: var(--background-mod-strong);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.distra-ytm-progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    background-color: var(--interactive-icon-active, var(--text-strong));
+    transition: width 0.35s linear;
+}
+
+.distra-ytm-progress-times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-family: var(--font-code);
+    color: var(--text-muted);
+}
+
+.distra-ytm-fallback-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}

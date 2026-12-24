@@ -68,6 +68,27 @@ interface Device {
 
 type Repeat = "off" | "track" | "context";
 
+export interface ExternalPlayerController {
+    setPlaying(playing: boolean): void | Promise<void>;
+    setVolume(percent: number): void | Promise<void>;
+    seek(ms: number): void | Promise<void>;
+    setRepeat?(state: Repeat): void | Promise<void>;
+    setShuffle?(state: boolean): void | Promise<void>;
+    prev?(): void | Promise<void>;
+    next?(): void | Promise<void>;
+    openExternal?(path: string): void | Promise<void>;
+}
+
+const externalControllers = new Map<string, ExternalPlayerController>();
+
+export function registerExternalController(deviceId: string, controller: ExternalPlayerController) {
+    externalControllers.set(deviceId, controller);
+}
+
+export function unregisterExternalController(deviceId: string) {
+    externalControllers.delete(deviceId);
+}
+
 // Don't wanna run before Flux and Dispatcher are ready!
 export const SpotifyStore = proxyLazyWebpack(() => {
     // For some reason ts hates extends Flux.Store
@@ -91,7 +112,17 @@ export const SpotifyStore = proxyLazyWebpack(() => {
 
         public isSettingPosition = false;
 
+        private getExternalController(): ExternalPlayerController | undefined {
+            const id = this.device?.id;
+            return id ? externalControllers.get(id) : undefined;
+        }
+
         public openExternal(path: string) {
+            const ext = this.getExternalController();
+            if (ext?.openExternal) {
+                void ext.openExternal(path);
+                return;
+            }
             const url = settings.store.useSpotifyUris || isPluginEnabled(OpenInAppPlugin.name)
                 ? "spotify:" + path.replaceAll("/", (_, idx) => idx === 0 ? "" : ":")
                 : "https://open.spotify.com" + path;
@@ -114,14 +145,31 @@ export const SpotifyStore = proxyLazyWebpack(() => {
         }
 
         prev() {
+            const ext = this.getExternalController();
+            if (ext) {
+                void ext.prev?.();
+                return;
+            }
             this._req("post", "/previous");
         }
 
         next() {
+            const ext = this.getExternalController();
+            if (ext) {
+                void ext.next?.();
+                return;
+            }
             this._req("post", "/next");
         }
 
         setVolume(percent: number) {
+            const ext = this.getExternalController();
+            if (ext) {
+                this.volume = percent;
+                this.emitChange();
+                void ext.setVolume(percent);
+                return;
+            }
             this._req("put", "/volume", {
                 query: {
                     volume_percent: Math.round(percent)
@@ -134,16 +182,35 @@ export const SpotifyStore = proxyLazyWebpack(() => {
         }
 
         setPlaying(playing: boolean) {
+            const ext = this.getExternalController();
+            if (ext) {
+                void ext.setPlaying(playing);
+                return;
+            }
             this._req("put", playing ? "/play" : "/pause");
         }
 
         setRepeat(state: Repeat) {
+            const ext = this.getExternalController();
+            if (ext) {
+                this.repeat = state;
+                this.emitChange();
+                void ext.setRepeat?.(state);
+                return;
+            }
             this._req("put", "/repeat", {
                 query: { state }
             });
         }
 
         setShuffle(state: boolean) {
+            const ext = this.getExternalController();
+            if (ext) {
+                this.shuffle = state;
+                this.emitChange();
+                void ext.setShuffle?.(state);
+                return;
+            }
             this._req("put", "/shuffle", {
                 query: { state }
             }).then(() => {
@@ -153,6 +220,12 @@ export const SpotifyStore = proxyLazyWebpack(() => {
         }
 
         seek(ms: number) {
+            const ext = this.getExternalController();
+            if (ext) {
+                this.position = ms;
+                this.emitChange();
+                return Promise.resolve(ext.seek(ms));
+            }
             if (this.isSettingPosition) return Promise.resolve();
 
             this.isSettingPosition = true;
