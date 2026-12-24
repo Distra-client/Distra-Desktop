@@ -1,4 +1,4 @@
-# [<img src="./browser/icon.png" width="40" align="left" alt="Distra">](https://github.com/Distra-client/Distra-Desktop) Distra Desktop
+# [<img src="./browser/icons/icon-256.png" width="40" align="left" alt="Distra">](https://github.com/Distra-client/Distra-Desktop) Distra Desktop
 
 [![Tests](https://github.com/Distra-client/Distra-Desktop/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/Distra-client/Distra-Desktop/actions/workflows/test.yml)
 
